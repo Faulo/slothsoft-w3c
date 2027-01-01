@@ -34,9 +34,6 @@ final class InterfaceGeneratorTest extends TestCase {
             $module = new InterfaceModule('', __DIR__ . '/../../test-files/interfaces.html', true);
             $generator = new InterfaceGenerator($module);
             $path = new ReflectionProperty(InterfaceGenerator::class, 'interfacePath');
-            if (PHP_VERSION_ID < 80100) {
-                $path->setAccessible(true);
-            }
             $path->setValue($generator, $directory . DIRECTORY_SEPARATOR);
             
             $this->expectOutputRegex('/Creating Interface/');
