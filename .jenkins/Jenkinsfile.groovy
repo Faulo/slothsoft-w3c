@@ -52,7 +52,7 @@ pipeline {
             steps {
                 script {
                     report {
-                        docker.image("faulo/farah:7.4").inside {
+                        docker.image("faulo/farah:8.2").inside {
                             runLinter();
                         }
                     }
