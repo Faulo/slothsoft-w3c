@@ -3,6 +3,7 @@ declare(strict_types = 1);
 
 namespace w3c\Internal;
 
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
 
@@ -13,17 +14,11 @@ use ReflectionProperty;
  */
 final class InterfaceGeneratorTest extends TestCase {
     
-    /**
-     *
-     * @test
-     */
     public function testClassExists(): void {
         $this->assertTrue(class_exists(InterfaceGenerator::class), "Failed to load class 'w3c\Internal\InterfaceGenerator'!");
     }
     
-    /**
-     * @runInSeparateProcess
-     */
+    #[RunInSeparateProcess]
     public function testGeneratesInterfacesWithParentsAndTypeImports(): void {
         $directory = tempnam(sys_get_temp_dir(), 'w3c-interfaces-');
         self::assertNotFalse($directory);
